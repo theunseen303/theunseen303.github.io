@@ -1,0 +1,95 @@
+/* Wordmark, physical type movement and case-page wayfinding. */
+.top .wordmark,.foot .wordmark{gap:.34em;align-items:baseline}
+.wordmark .unseen-name{color:var(--ink);white-space:nowrap}
+.wordmark .unseen-code{color:var(--accent);font-size:1.08em;letter-spacing:.035em;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.headline-lit .reveal-glyph{display:inline-block;white-space:pre}
+.headline-lit .glow-line{display:inline-block;white-space:nowrap}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .motion-ready .headline-lit .reveal-glyph{translate:var(--type-x,0px) var(--type-y,0px);rotate:var(--type-r,0deg);transition:translate .23s cubic-bezier(.15,.69,.22,1),rotate .25s cubic-bezier(.15,.69,.22,1)}
+ .motion-ready .headline-lit.type-ripple .reveal-glyph{transition-duration: .14s,.17s}
+ /* Keep each heading’s color intact; orange light follows the existing letter ripple. */
+ .motion-ready :is(#hero-title,#edit-title,#about-title,#contact-title) .reveal-glyph{
+   text-shadow:0 0 8px rgb(255 90 0 / var(--letter-light,0)),0 0 20px rgb(255 90 0 / calc(var(--letter-light,0) * .58));
+   transition:translate .23s cubic-bezier(.15,.69,.22,1),rotate .25s cubic-bezier(.15,.69,.22,1),text-shadow .22s ease-out;
+ }
+ .motion-ready :is(#hero-title,#edit-title,#about-title,#contact-title).type-ripple .reveal-glyph{transition-duration:.14s,.17s,.12s}
+}
+.contact-finale h2 .finale-line:last-child b,.contact-finale h2 .finale-line i{color:var(--ink)}
+.case-junction{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px clamp(18px,4vw,64px)}
+.case-junction .case-continuation{display:block;width:fit-content;max-width:100%;text-decoration:none}
+.case-junction .case-continuation h2{overflow-wrap:break-word}
+.case-junction-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px 17px;flex-wrap:wrap}
+.case-junction-actions .text-link{display:inline-flex;align-items:center;min-height:44px}
+.case-junction .case-junction-actions .btn{display:inline-flex;align-items:center}
+@media(max-width:720px){.case-junction{grid-template-columns:1fr;gap:18px}.case-junction-actions{justify-content:flex-start}}
+
+/* A Toddler Thing: scale the artwork, not the grid or its controls.
+   The existing mat has enough padding for the full poster at 112%. */
+@media (min-width:721px) and (prefers-reduced-motion:no-preference){
+  .motion-ready .series > .case-figure > .art > img,
+  .motion-ready .series > .case-figure > .art > .poster-site-map{
+    transition:transform .18s ease-out,scale .34s cubic-bezier(.22,.72,.23,1);
+  }
+  .motion-ready .series:has(> .case-figure :focus-visible) > .case-figure > .art > img,
+  .motion-ready .series:has(> .case-figure :focus-visible) > .case-figure > .art > .poster-site-map{scale:.84}
+  .motion-ready .series > .case-figure:has(:focus-visible) > .art > img,
+  .motion-ready .series > .case-figure:has(:focus-visible) > .art > .poster-site-map{scale:1.12}
+}
+@media (min-width:721px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .motion-ready .series:has(> .case-figure:hover) > .case-figure > .art > img,
+  .motion-ready .series:has(> .case-figure:hover) > .case-figure > .art > .poster-site-map{scale:.84}
+  .motion-ready .series:has(> .case-figure:hover) > .case-figure:hover > .art > img,
+  .motion-ready .series:has(> .case-figure:hover) > .case-figure:hover > .art > .poster-site-map{scale:1.12}
+}
+
+/* Side imprint, read from the bottom up like the reference poster spine. */
+.portrait-nameplate{
+  position:absolute;z-index:2;right:calc(10.95% + 6px);top:50%;
+  transform:translate(50%,-50%) rotate(180deg);
+  display:grid;writing-mode:vertical-rl;text-orientation:mixed;
+  padding:8px 5px;color:var(--ink);white-space:nowrap;
+  font:400 clamp(1.95rem,4.35vw,4.35rem)/1 "Bebas Neue","Arial Narrow",sans-serif;
+  letter-spacing:.045em;text-transform:uppercase;
+  user-select:none;
+}
+.portrait-nameplate > span{grid-area:1/1;display:block}
+.portrait-nameplate b{font-size:1.2em;font-weight:inherit;color:var(--accent)}
+.portrait-nameplate .nameplate-foil{display:none}
+@supports (mask-image: linear-gradient(#000,#000)) and (-webkit-text-stroke: 1px currentColor){
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .motion-ready .portrait-nameplate{
+      --lens:linear-gradient(to bottom,transparent calc(var(--scan,50%) - 78px),#000 calc(var(--scan,50%) - 40px),#000 calc(var(--scan,50%) + 40px),transparent calc(var(--scan,50%) + 78px));
+    }
+    .motion-ready .portrait-nameplate .nameplate-foil{
+      display:block;opacity:0;pointer-events:none;
+      color:transparent;-webkit-text-stroke:1px var(--accent-light);
+      translate:2px 0;transition:opacity .19s ease-out;
+      mask-image:var(--lens);
+    }
+    .motion-ready .portrait-nameplate .nameplate-foil b{color:transparent;-webkit-text-stroke-color:var(--accent)}
+    .motion-ready .portrait-nameplate.nameplate-live .nameplate-foil{opacity:1}
+  }
+}
+@media(max-width:720px){.portrait-nameplate{font-size:clamp(1.8rem,7.2vw,3.15rem);right:calc(9.85% + 6px)}}
+
+/* Hover light only: no letter motion, color change, or layout shift. */
+@media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  .motion-ready .case-title-glow{transition:text-shadow .23s ease-out}
+  .motion-ready .case-title-glow:hover{
+    text-shadow:0 0 12px #FF5A00d9,0 0 37px #FF5A0070;
+  }
+}
+
+
+/* The clickable rectangle uses the poster's native coordinates and contain fit. */
+.poster-site-map{position:absolute;inset:0;width:100%;height:100%;margin:auto;z-index:2;pointer-events:none}
+.art > .poster-site-map{max-width:calc(100% - 2 * clamp(40px,5.1vw,80px));max-height:calc(100% - 2 * clamp(40px,5.1vw,80px))}
+.poster-site-map rect{fill:transparent;pointer-events:all;cursor:pointer}
+.poster-site-map a:hover rect,.poster-site-map a:focus-visible rect{fill:#fff1;stroke:#fff;stroke-width:3}
+.case-brand-website{color:var(--accent-light);text-underline-offset:.2em}
+@media(max-width:720px){.art > .poster-site-map{max-width:calc(100% - 40px);max-height:calc(100% - 40px)}}
+.motion-ready .case-figure .art > .poster-site-map{transform:scale(var(--case-zoom,1))}
+@media(prefers-reduced-motion:reduce){.case-figure .art > .poster-site-map{transform:none}}
+
+.case-brand-links{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .9rem}
+.case-brand-links a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}

@@ -1,0 +1,39 @@
+/* Palette and type taken from the black-and-blue style reference.
+   Grid, containers, artwork, positions and breakpoints are the master draft. */
+:root{--black:#080808;--panel:#171717;--ink:#f3f0e9;--quiet:#a5a19c;--blue:#ff5a00;--blue-border:#292522;--hot:#ff5a0024;--paper:var(--black);--paper2:var(--panel);--line:var(--blue-border);--muted:var(--quiet);--deep:var(--blue);--teal:var(--blue);--coral:var(--blue);--red:var(--blue);--accent:var(--blue);--accent-light:#ff7a2f;--accent-ink:#080808;--surface:var(--panel);--text:"DM Sans",Arial,sans-serif;--ui:Manrope,Arial,sans-serif;--display:Georgia,"Times New Roman",serif}
+h1,h2,h3{font-weight:400;letter-spacing:-.066em;text-transform:none;line-height:.91}
+.top nav a,.wordmark,.header-controls button,.deck-controls button,.btn,.kicker,.micro,figcaption{font-family:var(--ui)}
+.wordmark{letter-spacing:.023em}.btn{letter-spacing:.025em}
+.hero h1{font-size:clamp(4.3rem,8.3vw,9.2rem);line-height:.88;letter-spacing:-.079em}.hero h1 .word-line{padding:0 .08em .1em;margin:0 -.08em -.04em}.hero h1 .word-line:last-child b{font-style:italic;color:#ff7a2f}.hero h1 b{translate:var(--head-x,0px) 0}.hero h1 .dot,.contact h2 span{color:var(--blue)}
+.contact h2{font-size:clamp(3.9rem,8vw,8.8rem);letter-spacing:-.074em}
+.hero::before{background:radial-gradient(ellipse at var(--wash-x,78%) var(--wash-y,45%),#ff5a0024 0,transparent 59%)}
+.contact{background:radial-gradient(ellipse at 87% 20%,#ff5a0024,transparent 58%),#171717}
+.art,.art.coffee,.art.kerala,.art.toddler{border-color:var(--blue-border)}.project-link:is(:hover,:focus-visible) .art{border-color:#ff5a00a0;box-shadow:0 0 28px #ff5a0017}.project-link .art:after{background:radial-gradient(ellipse at center,#ff5a0016,var(--panel) 72%)}
+.hero .reveal-glyph{display:inline-block}.motion-ready .hero .reveal-glyph{animation:blue-glyph .57s cubic-bezier(.21,.64,.23,1) both;animation-delay:calc(var(--char)*15ms + var(--delay,0ms))}@keyframes blue-glyph{from{opacity:.15;transform:translate3d(0,.35em,0)}to{opacity:1;transform:none}}
+.motion-ready .section-head.reveal-in h2,.motion-ready .next.reveal-in h2{animation:tide-title .7s cubic-bezier(.2,.69,.24,1) both}@keyframes tide-title{from{transform:translate3d(-18px,0,0);opacity:.52}to{transform:none;opacity:1}}
+.motion-ready .case-notes.reveal-in dl div,.motion-ready .about-copy.reveal-in dl div{animation:tide-title .51s ease-out both}.motion-ready dl div:nth-child(2){animation-delay:65ms!important}.motion-ready dl div:nth-child(3){animation-delay:125ms!important}.motion-ready dl div:nth-child(4){animation-delay:175ms!important}
+.motion-ready .scroll-cue span{animation:quiet-pulse 1.1s ease-out 2}@keyframes quiet-pulse{50%{box-shadow:0 0 0 6px #ff5a0026;translate:0 2px}}
+.motion-ready .case-figure .art img{transform:scale(var(--case-zoom,1));transition:transform .18s ease-out}
+.motion-ready .case-figure .art.mask-in::after{animation:mat-reveal .6s ease-out both}
+.motion-ready .case-figure:nth-child(even) .art.mask-in::after{animation-name:cross-mat}@keyframes cross-mat{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.motion-off .hero h1 b{translate:none}.motion-off .case-figure .art img{transform:none}
+.gallery.dragging{scroll-snap-type:none;user-select:none}.gallery.dragging img{-webkit-user-drag:none}
+.project{position:relative}
+.zoom-art{display:inline-flex;align-items:center;color:var(--blue);font:700 .78rem/1.2 var(--ui);min-height:44px;text-underline-offset:4px}
+.project>.zoom-art{position:absolute;right:11px;top:10px;padding:5px 9px;min-height:37px;border:1px solid var(--blue-border);background:#080808e8;z-index:2;white-space:nowrap}
+.project>.zoom-art:hover,.project>.zoom-art:focus-visible{border-color:var(--blue);color:var(--ink)}
+.case-figure figcaption{flex-wrap:wrap;align-items:center}.case-figure figcaption .zoom-art{font-size:.76rem}
+.art-viewer{max-width:none;max-height:none;width:min(1000px,100vw - 30px);height:min(890px,100dvh - 30px);border:1px solid var(--blue-border);background:var(--panel);color:var(--ink);padding:13px 16px;inset:0;box-shadow:0 18px 90px #000a}.art-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}.art-viewer::backdrop{background:#080808e8}html:has(.art-viewer[open]){overflow:hidden}
+.viewer-head,.viewer-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.viewer-head h2{font:700 clamp(1rem,2vw,1.3rem)/1.24 var(--ui);letter-spacing:0}.viewer-head button,.viewer-foot button,.viewer-original{display:inline-flex;min-height:44px;align-items:center;border:1px solid var(--blue-border);padding:6px 11px;color:var(--ink);background:var(--black);font:600 .82rem/1.3 var(--ui);text-decoration:none}.viewer-head button:hover,.viewer-foot button:not(:disabled):hover,.viewer-original:hover{border-color:var(--blue);color:var(--blue)}.viewer-count{color:var(--quiet);font-size:.84rem}.viewer-stage{position:relative;min-height:0;overflow:hidden;border:1px solid var(--blue-border);background:var(--black)}.viewer-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.viewer-stage img:not([src]){visibility:hidden}.viewer-flight{position:fixed;z-index:3;pointer-events:none;transform-origin:0 0;max-width:none;object-fit:contain}
+@media(max-width:1050px){.hero h1{font-size:clamp(4rem,8.5vw,7rem)}}
+@media(max-width:720px){.hero h1{font-size:clamp(3.7rem,12.1vw,6rem)}.contact h2{font-size:clamp(3.5rem,11vw,5.5rem)}.project>.zoom-art{top:7px;right:7px;font-size:.7rem;min-height:36px}.art-viewer{width:calc(100vw - 16px);height:calc(100dvh - 16px);padding:8px}.viewer-foot{gap:5px}.viewer-foot button,.viewer-original{padding-inline:6px;font-size:.76rem}}
+@media(max-width:365px){.hero h1{font-size:clamp(3.35rem,11.5vw,3.8rem)}}
+@media(prefers-reduced-motion:reduce){.hero h1 b{translate:none!important}.viewer-flight{display:none!important}}
+@media(max-width:365px){.contact h2{font-size:clamp(2.85rem,10.4vw,3.5rem)}}
+/* Give the words a readable first frame instead of a blank loading beat. */
+.motion-ready .hero h1 b{animation-name:blue-word}
+@keyframes blue-word{from{transform:translateY(.24em);opacity:.72}to{transform:none;opacity:1}}
+@keyframes blue-glyph{from{opacity:.62;transform:translate3d(0,.16em,0)}to{opacity:1;transform:none}}
+/* Accent values are the approved vivid orange. Geometry and font rules are unchanged. */
+:root{--accent-light:#ff7a2f}
+.hero-portrait.portrait-depth img{filter:url(#neutral-portrait-matte)}

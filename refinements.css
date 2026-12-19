@@ -1,0 +1,148 @@
+/* Scoped refinements only: intro, portrait, contact. Existing palette and fonts. */
+.hero .intro-editorial{border-left:1px solid #ff5a0086;padding-left:clamp(12px,1.55vw,22px);position:relative;gap:10px}
+.hero .intro-editorial:before{content:"";position:absolute;width:5px;height:5px;left:-3px;top:0;background:var(--blue)}
+.motion-ready .hero .intro-editorial.reveal-in>p{animation:intro-panel .68s cubic-bezier(.21,.65,.28,1) both}
+.motion-ready .hero .intro-editorial.reveal-in>p:nth-child(2){animation-delay:95ms}
+@keyframes intro-panel{from{opacity:.45;translate:0 10px}to{opacity:1;translate:none}}
+.editorial-opening{position:relative;isolation:isolate;padding-top:clamp(10px,1.9vw,30px);padding-bottom:clamp(11px,2.2vw,34px);border-bottom:1px solid #292522}
+.editorial-opening::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 22% 54%,#ff5a0012,transparent 65%);pointer-events:none}
+.editorial-opening::after{content:"";position:absolute;left:0;top:0;width:clamp(32px,6vw,90px);height:1px;background:var(--blue)}
+.editorial-opening h2{font-size:clamp(3.1rem,7.65vw,8.5rem);line-height:.91;letter-spacing:-.074em}
+.editorial-opening h2 > span:last-child{font-style:italic;color:#ff7a2f;white-space:nowrap}
+.editorial-opening p{align-self:end;padding-bottom:3px}
+.motion-ready .editorial-opening.reveal-in h2 > span{display:inline-block;animation:edit-entrance .72s cubic-bezier(.19,.74,.25,1) both}
+.motion-ready .editorial-opening.reveal-in h2 > span:last-child{animation-delay:110ms}
+@keyframes edit-entrance{from{translate:-9px 13px;opacity:.38;clip-path:inset(13% 0 17% 0)}to{translate:none;opacity:1;clip-path:inset(0 -10px -12px -8px)}}
+/* Both layers use one byte-identical original. The SVG clips only the duplicate. */
+.portrait-mask-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.hero-portrait.portrait-depth{overflow:visible;perspective:950px}
+.hero-portrait.portrait-depth .portrait-window{overflow:visible;outline:0;z-index:1;box-shadow:none;transform:translate3d(0,calc(var(--drift,0px) - var(--rise,42px)),0) rotateX(var(--portrait-x,0deg)) rotateY(var(--portrait-y,0deg));transform-origin:center 65%;transition:transform .23s cubic-bezier(.17,.7,.25,1)}
+.portrait-plane,.portrait-rim,.portrait-foreground{position:absolute;inset:0}
+.portrait-plane{clip-path:inset(8% 3.4% 0 0);overflow:hidden;z-index:1}
+.portrait-rim{top:8%;right:3.4%;border:1px solid #ff5a0062;z-index:2;pointer-events:none}
+.portrait-foreground{z-index:3;pointer-events:none;display:none}
+/* Keep the natural hair gaps transparent on the pop-out layer.
+   The simple inset only excludes the old title area of the supplied image. */
+@supports(filter:url(#portrait-hair-key)){
+  .portrait-foreground{display:block}
+  .hero-portrait.portrait-depth .portrait-foreground img{
+    filter:url(#portrait-hair-key);
+    clip-path:inset(0 26.22% 0 12%);
+    mask-image:linear-gradient(to bottom,transparent,#000 7px);
+    transform:none;
+  }
+}
+.motion-ready .portrait-depth .portrait-foreground{animation:portrait-return .76s cubic-bezier(.22,.71,.25,1) .07s both}
+@keyframes portrait-return{from{opacity:.64;translate:0 3px}to{opacity:1;translate:none}}
+.portrait-depth .portrait-window::after{content:"";position:absolute;z-index:0;bottom:-10px;height:25px;left:9%;right:5%;background:#080808d0;filter:blur(13px);border-radius:50%;pointer-events:none}
+.motion-off .hero-portrait.portrait-depth .portrait-window{transform:translate3d(0,calc(-1 * var(--rise,42px)),0);transition:none}
+@media(prefers-reduced-motion:reduce){.hero-portrait.portrait-depth .portrait-window{transform:translate3d(0,calc(-1 * var(--rise,42px)),0)!important}}
+.contact-finale{padding-block:clamp(72px,12vw,176px);background:radial-gradient(ellipse at 75% 75%,#ff5a0028,transparent 58%),radial-gradient(ellipse at 25% -32%,#ff5a001c,transparent 57%),var(--black);border-top:1px solid var(--blue-border)}
+.contact-finale .contact-grid{position:relative;align-items:end;padding-top:clamp(20px,4vw,51px)}
+.contact-finale .contact-grid:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--blue) 0,var(--blue-border) 15%,var(--blue-border) 72%,transparent 100%);opacity:.75}
+.contact-finale h2{font-size:clamp(4rem,8.3vw,9.1rem);line-height:.84;letter-spacing:-.074em}
+.contact-finale h2 .finale-line{display:block;color:var(--ink);overflow:clip;padding:.015em .105em .11em;margin:0 -.105em -.08em}
+.contact-finale h2 .finale-line b{display:block;font-weight:400}
+.contact-finale h2 .finale-line:last-child b{font-style:italic;color:#ff7a2f}
+.contact-finale h2 .finale-line i{font-style:normal;color:var(--blue)}
+.motion-ready .contact-finale .reveal-in .finale-line b{animation:finale-type .8s cubic-bezier(.2,.68,.24,1) both}
+.motion-ready .contact-finale .reveal-in .finale-line:nth-child(2) b{animation-delay:90ms}
+.motion-ready .contact-finale .reveal-in .finale-line:nth-child(3) b{animation-delay:170ms}
+@keyframes finale-type{from{transform:translateY(.29em);opacity:.42}to{transform:none;opacity:1}}
+.contact-finale .contact-side{border-left:1px solid var(--blue-border);padding-left:clamp(13px,2vw,29px)}
+.contact-finale .contact-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:19px;align-items:start}
+.contact-finale .contact-list>*:first-child,.contact-finale .finale-cta,.contact-status,.brief-template{grid-column:1/-1}
+.contact-finale .finale-cta{justify-self:start;gap:12px;min-height:50px;box-shadow:0 0 29px #ff5a0020}
+.finale-arrow{font-size:1.1rem;line-height:1;transition:translate .23s ease}
+.finale-cta:is(:hover,:focus-visible) .finale-arrow{translate:3px -3px}
+.contact-finale .contact-link{width:max-content;max-width:100%;transition:color .24s,translate .24s}
+.contact-finale .contact-link:hover{color:var(--blue);translate:2px 0}
+.contact-status{min-height:0;font-size:.81rem;color:var(--blue)}
+.contact-status:empty,.brief-template[hidden]{display:none}
+.brief-template{display:block;resize:vertical;background:var(--panel);color:var(--ink);border:1px solid var(--blue-border);padding:9px;font:inherit;width:100%;min-height:122px}
+.contact-finale + .foot{border-top:1px solid #ff5a0020}
+@media(max-width:720px){.hero-portrait.portrait-depth{--rise:21px}.hero-portrait.portrait-depth .portrait-window{height:90%}.contact-finale h2{font-size:clamp(3.35rem,11vw,5.5rem)}.contact-finale .contact-side{margin-top:4px}}
+@media(max-width:365px){.contact-finale h2{font-size:clamp(2.85rem,10.4vw,3.5rem)}}
+
+.finale-arrow svg{display:block}
+/* Screenshot feedback: restore the original display face only. */
+:root{--display:"Bebas Neue","Arial Narrow",Impact,sans-serif}
+h1,h2,h3{text-transform:uppercase;letter-spacing:-.01em;font-weight:400;line-height:.89}
+.wordmark{font-family:var(--display);font-weight:400;font-size:1.38rem;text-transform:uppercase;letter-spacing:.105em}
+.hero h1{font-size:clamp(5.1rem,10.1vw,11.3rem);letter-spacing:-.024em;line-height:.82}
+.hero h1 .word-line:last-child b{font-style:normal;color:var(--ink)}
+.hero h1 .word-line{padding-bottom:.04em;margin-bottom:-.02em}
+.editorial-opening h2{letter-spacing:-.011em}.editorial-opening h2 > span:last-child{font-style:normal;color:var(--blue)}
+.contact-finale{padding-block:clamp(46px,7.1vw,98px)}
+.contact-finale .contact-grid{align-items:center;gap:clamp(16px,3.5vw,48px)}
+.contact-finale h2{font-size:clamp(3.85rem,7.8vw,8.6rem);letter-spacing:-.017em}
+.contact-finale h2 .finale-line:last-child b{font-style:normal;color:var(--blue)}
+.contact-finale .contact-side{padding-block:12px}
+.contact-unlisted{font-size:.9rem;color:var(--quiet)}
+.contact-finale .contact-list:not(:has(.finale-cta,.contact-link)){display:block;margin-top:12px}
+@media(max-width:1050px){.hero h1{font-size:clamp(4.7rem,10.6vw,8rem)}}
+@media(max-width:720px){.hero h1{font-size:clamp(4.25rem,14.6vw,7rem)}.wordmark{font-size:1rem}.contact-finale h2{font-size:clamp(3.55rem,11.5vw,5.7rem)}}
+@media(max-width:365px){.hero h1{font-size:clamp(3.7rem,14.4vw,4.55rem)}.contact-finale h2{font-size:clamp(3.15rem,11.3vw,3.8rem)}}
+
+/* Contact-only: flat black with two matching outline actions. */
+.contact-finale{background:var(--black)}
+.contact-finale .contact-list:has(.contact-email,.contact-whatsapp){
+  grid-template-columns:minmax(0,max-content) max-content;
+  gap:10px clamp(7px,1vw,14px);
+  align-items:stretch;
+}
+.contact-finale .contact-list :is(.contact-email,.contact-whatsapp){
+  display:inline-flex;grid-column:auto;justify-self:stretch;align-items:center;
+  justify-content:center;min-width:0;max-width:100%;min-height:48px;
+  padding:9px clamp(7px,.92vw,13px);gap:clamp(5px,.62vw,9px);
+  font-size:clamp(.78rem,1.13vw,.95rem);text-transform:none;
+  letter-spacing:0;line-height:1.2;text-align:left;
+  background:transparent;color:var(--accent-light);border-color:var(--accent);
+  box-shadow:none;
+}
+.contact-finale .contact-list :is(.contact-email,.contact-whatsapp):is(:hover,:focus-visible){
+  background:transparent;color:var(--ink);border-color:var(--accent-light);
+}
+.contact-finale .contact-email span{min-width:0;overflow-wrap:anywhere}
+.contact-finale .contact-list svg{flex:none;width:16px;height:16px}
+.contact-finale .contact-list :is(.contact-email,.contact-whatsapp):focus-visible{
+  outline:2px solid var(--accent-light);outline-offset:3px;
+}
+
+/* A tighter close: larger type and less dead space between the columns. */
+@media(min-width:721px){
+  .contact-finale h2{font-size:clamp(4.75rem,10vw,10rem)}
+  .contact-finale .contact-grid>.contact-side{grid-column:8/-1;min-width:0}
+}
+.contact-finale .contact-list .contact-email{font-size:clamp(.75rem,1.04vw,.91rem)}
+
+/* Extend the portrait down to the frame's inner rule while keeping the
+   source proportions and the clear strip to the right of the silhouette. */
+.hero-portrait.portrait-depth .portrait-window{
+  --rise:0px;
+  align-self:end;justify-self:end;
+  height:calc(100% + 9px);
+  margin:0 21.9% 12px 0;
+}
+@media(max-width:720px){
+  .hero-portrait.portrait-depth .portrait-window{
+    height:calc(100% - 7px);
+    margin-right:19.7%;
+  }
+}
+
+/* The approved transparent PNG supplies its own finished edge. */
+/* Align the upper rule and portrait; no separate strip above the image. */
+.hero-portrait.portrait-source-image{border-top-color:transparent}
+.hero-portrait.portrait-source-image::before{top:0}
+.hero-portrait.portrait-source-image .portrait-source-slot{
+  position:absolute;z-index:1;inset:0 21.9% 12px 12px;
+  background:#171717;overflow:hidden;
+}
+.hero-portrait.portrait-source-image .portrait-source-slot img{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:right bottom;
+  filter:none;transform:none;translate:none;clip-path:none;mask-image:none;
+}
+@media(max-width:720px){
+  .hero-portrait.portrait-source-image .portrait-source-slot{right:19.7%}
+}
