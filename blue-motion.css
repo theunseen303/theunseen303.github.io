@@ -37,3 +37,12 @@ h1,h2,h3{font-weight:400;letter-spacing:-.066em;text-transform:none;line-height:
 /* Accent values are the approved vivid orange. Geometry and font rules are unchanged. */
 :root{--accent-light:#ff7a2f}
 .hero-portrait.portrait-depth img{filter:url(#neutral-portrait-matte)}
+
+/* Keep the full poster and its link overlay aligned while panning. */
+.viewer-head h2{flex:1;min-width:0;overflow-wrap:anywhere}
+.viewer-stage.magnified{overflow:auto;overscroll-behavior:contain}
+.viewer-stage.magnified img,.viewer-stage.magnified .poster-site-map{inset:0 auto auto 0;width:200%;height:200%;max-width:none;max-height:none;margin:0}
+@media(max-width:600px){
+ .viewer-head h2{font-size:.9rem}
+ .viewer-stage.magnified img,.viewer-stage.magnified .poster-site-map{width:240%;height:max(100%,calc((100vw - 34px)*3))}
+}

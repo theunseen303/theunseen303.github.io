@@ -10,6 +10,16 @@
   const next = dialog.querySelector('.viewer-next');
   const count = dialog.querySelector('.viewer-count');
   const original = dialog.querySelector('.viewer-original');
+  const stage = image.parentElement;
+  const zoom = dialog.querySelector('.viewer-zoom');
+  function setZoom(active) {
+    zoom.setAttribute('aria-pressed',String(active));
+    zoom.textContent = active ? 'Fit' : 'Zoom in';
+    stage.classList.toggle('magnified',active);
+    stage.scrollLeft = active ? (stage.scrollWidth-stage.clientWidth)/2 : 0;
+    stage.scrollTop = active ? (stage.scrollHeight-stage.clientHeight)/2 : 0;
+  }
+  zoom.addEventListener('click',()=>setZoom(!stage.classList.contains('magnified')));
   let opener, index = -1, closing = false, token = 0;
   let flight, slide, posterMap;
   function removePosterMap() { posterMap?.remove(); posterMap=null; }
@@ -47,6 +57,7 @@
     anim.finished.catch(()=>{}).then(()=>{if(flight!==ghost)return;clearFlight();done?.();});
   }
   async function render(i, opening, from) {
+    setZoom(false);
     const id=++token;
     clearFlight(); removePosterMap(); slide?.cancel();
     const direction=i>=index?1:-1;
@@ -71,6 +82,7 @@
   }
   function close() {
     if(!dialog.open||closing)return;
+    setZoom(false);
     closing=true;
     removePosterMap();
     token++;
